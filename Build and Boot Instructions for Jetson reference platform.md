@@ -122,12 +122,14 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
 
     **Be aware partitions are named differently on Nvidia devices:**
     Partition names / Descriptions
-    LNX: Boot partition
-    SOS: Recovery partition
-    APP: System partition
-    UDA: Userdata partition
-    CAC: Cache partition
-    VNR: Vendor partition (normally only flashed in the NVflash process)
+    * LNX: Boot partition
+    * SOS: Recovery partition
+    * APP: System partition
+    * UDA: Userdata partition
+    * CAC: Cache partition
+    * VNR: Vendor partition (normally only flashed in the NVflash process)
+
+    Example: `$ fastboot flash LNX boot.img`
 
 ## **Known Issues**
 * Android: None or stuttering HDMI Audio.  Use headphones for best results
