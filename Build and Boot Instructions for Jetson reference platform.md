@@ -11,41 +11,26 @@ Jetson has a DB9 serial port on one side of the dev board. This port is used for
 * Select "Exit"
 
 ## **Bootlogs**
->U-Boot SPL 2014.10-00608-g43dbf1e-dirty (Nov 17 2014 - 14:43:55)
->
->U-Boot 2014.10-00608-g43dbf1e-dirty (Nov 17 2014 - 14:43:55)
+    U-Boot SPL 2014.10-00608-g43dbf1e-dirty (Nov 17 2014 - 14:43:55)
+    
+    U-Boot 2014.10-00608-g43dbf1e-dirty (Nov 17 2014 - 14:43:55)
 
-`TEGRA124`
+    TEGRA124
+    Board: NVIDIA Jetson TK1
+    I2C:   ready
+    DRAM:  2 GiB
+    C:   Tegra SD/MMC: 0, Tegra SD/MMC: 1
+    *** Warning - bad CRC, using default environment
 
-`Board: NVIDIA Jetson TK1`
-
-`I2C:   ready`
-
-`DRAM:  2 GiB`
-
-`C:   Tegra SD/MMC: 0, Tegra SD/MMC: 1`
-
-`*** Warning - bad CRC, using default environment`
-
-
-`In:    serial`
-
-`Out:   serial`
-
-`Err:   serial`
-
-`Checking for recovery ...`
-
-`..`
-
-`No reboot-mode found`
-
-`Net:   Net Initialization Skipped`
-
-`No ethernet found.`
-
-`Hit any key to stop autoboot:`
-
+    In:    serial
+    Out:   serial
+    Err:   serial
+    Checking for recovery ...
+    ..
+    No reboot-mode found
+    Net:   Net Initialization Skipped
+    No ethernet found.
+    Hit any key to stop autoboot:
 
 ## **Android_For_Jetson NVFlash Package**
 Before Android development can begin on the Jetson TK1, the internal MMC needs to be re-partitioned and a new bootloader flashed. This process is accomplished by using an NVFlash package.
