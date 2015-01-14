@@ -3,7 +3,7 @@ NOTE: This page is being populated with the appropriate links for sources and in
 # **Setup**
 
 ## **Establish serial communications**
-* Jetson has a DB9 serial port on one side of the dev board. This port is used for communication with the device in u-boot as well as bootlogs.
+Jetson has a DB9 serial port on one side of the dev board. This port is used for communication with the device in u-boot as well as bootlogs.
 * Connect a NULL modem + Serial to USB adapter to DB9 serial port(orange)
 * Open minicom on the host
 * `$ sudo minicom -s --device /dev/ttyUSB0 --baudrate 115200`
@@ -11,21 +11,23 @@ NOTE: This page is being populated with the appropriate links for sources and in
 * Select "Exit"
 
 ## **Bootlogs**
-`U-Boot SPL 2014.10-rc3-00414-g5017b7f (Oct 10 2014 - 15:50:54)`
+`U-Boot SPL 2014.10-00608-g43dbf1e-dirty (Nov 17 2014 - 14:43:55)`
 
 
-`U-Boot 2014.10-rc3-00414-g5017b7f (Oct 10 2014 - 15:50:54)`
+`U-Boot 2014.10-00608-g43dbf1e-dirty (Nov 17 2014 - 14:43:55)`
 
 `TEGRA124`
 `Board: NVIDIA Jetson TK1`
 `I2C:   ready`
 `DRAM:  2 GiB`
-`MMC:   Tegra SD/MMC: 0, Tegra SD/MMC: 1`
+`C:   Tegra SD/MMC: 0, Tegra SD/MMC: 1`
 `*** Warning - bad CRC, using default environment`
 
 `In:    serial`
 `Out:   serial`
 `Err:   serial`
+`Checking for recovery ...`
+`..`
 `No reboot-mode found`
 `Net:   Net Initialization Skipped`
 `No ethernet found.`
@@ -43,3 +45,46 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
 * Android recovery included is "Team Win Recovery Project" (TWRP). This is a GUI recovery and a mouse (connected to the main USB port) can be used for navigation. For more information on Team Win Recovery Project see here: [http://teamw.in/project/twrp2](http://teamw.in/project/twrp2)
 * The kernel for this project is based on Google's kernel/tegra android-tegra-3.10 branch found here:[https://android.googlesource.com/kernel/tegra/+/android-tegra-3.10](https://android.googlesource.com/kernel/tegra/+/android-tegra-3.10)
 * The Android OS uses no Nvidia HW acceleration (currently). This initial version was made for development purposes only.
+
+## **Instructions for using the NVflash package**
+* Download Latest NVFlash package (link coming soon)
+* Extract *.tar.gz files to a directory on the host
+* cd <location of extracted files>
+* Connect Linux host to Micro USB (purple)
+* Make sure 12 Volt power adapter is connected (and NEVER use this power adapter on ANY other dev board!!)
+* Power on Jetson while holding "Force Recovery" button and then pressing "Power" button
+* Use the NVFlash package
+$ sudo ./flash.sh -L bootloader/ardbeg/u-boot.bin jetson-tk1 mmcblk1p1
+This process will take 1-2 minutes to complete and then an automated reboot will occur. At this point the device should reboot into Android OS.
+
+## **Building the reference code**
+* Initialize the Android build environment as described here
+* Make sure to set your git user name and email via the following commands:
+$ git config --global user.email "you@example.com"
+$ git config --global user.name "Your Name"
+* Setup the code as mentioned below:
+$ mkdir mydroid-ara
+$ cd mydroid-ara
+$ repo init -u ssh://ara@projectara-git.linaro.org/platform/manifest.git -b projectara-spiral2-5.0.0
+$ repo sync -j8
+$ source build/envsetup.sh
+$ lunch jetson-eng
+$ make -j16
+
+At the end of this build, there will fastboot flashable .img files located in the $OUT directory.
+
+* To build an OTA package:
+$ make -j16 otapackage
+
+At the end of this build, there will be a .zip file in the $OUT directory.   Use this file for the “Flashing OTA packages” section.
+
+## **Flashing OTA packages**
+* Copy the otapackage .zip file to a vfat formatted SD card and insert that card into Jetson
+* Make sure you have a USB mouse connected to the primary USB port
+* Power on the device normally using the power button
+* Immediately *AFTER* pressing the power button, press the force_recovery button, this triggers recovery mode. If your device seems unresponsive: you *may* have pressed force_recovery too early (this causes the device to go into download mode). Try using the "reset" button, and then press force_recovery again (in the first 1-2 second of boot).
+* Once in recovery, use your mouse to navigate and select "Install" button
+* Find the gray area for "Storage:" and make sure it says "Micro SDcard", if not click on it and select "Micro SDcard"
+* Find the otapackage .zip file you copied to your SD card and click on it.
+Use the mouse to drag the blue arrow across the "Swipe to Confirm Flash" area to start the update
+Once complete, choose "Reboot"
