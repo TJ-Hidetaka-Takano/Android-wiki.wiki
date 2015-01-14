@@ -1,6 +1,6 @@
-# **Setup**
+NOTE: This page is being populated with the appropriate links for sources and instructions to build and boot the Ara Android software on nVidia Jetson platform. It should be ready by end of the day today.
 
-Test
+# **Setup**
 
 ## **Establish serial communications**
 * Jetson has a DB9 serial port on one side of the dev board. This port is used for communication with the device in u-boot as well as bootlogs.
