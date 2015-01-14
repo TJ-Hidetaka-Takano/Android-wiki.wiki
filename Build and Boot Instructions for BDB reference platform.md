@@ -11,10 +11,9 @@ Jetson has a DB9 serial port on one side of the dev board. This port is used for
 * Select "Exit"
 
 ## **Bootlogs**
-`U-Boot SPL 2014.10-00608-g43dbf1e-dirty (Nov 17 2014 - 14:43:55)`
-
-
-`U-Boot 2014.10-00608-g43dbf1e-dirty (Nov 17 2014 - 14:43:55)`
+>U-Boot SPL 2014.10-00608-g43dbf1e-dirty (Nov 17 2014 - 14:43:55)
+>
+>U-Boot 2014.10-00608-g43dbf1e-dirty (Nov 17 2014 - 14:43:55)
 
 `TEGRA124`
 
