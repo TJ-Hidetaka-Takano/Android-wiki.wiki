@@ -72,7 +72,7 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
 
     `$ cd mydroid-ara`
 
-    `$ repo init -u ssh://ara@projectara-git.linaro.org/platform/manifest.git -b projectara-spiral2-5.0.0`
+    `$ repo init -u http://git-ara-mdk.linaro.org/platform/manifest.git -b projectara-spiral2-5.0.0`
 
     `$ repo sync -j8`
 
