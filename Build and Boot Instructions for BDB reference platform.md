@@ -1,5 +1,7 @@
 # **Setup**
 
+Test
+
 ## **Establish serial communications**
 * Jetson has a DB9 serial port on one side of the dev board. This port is used for communication with the device in u-boot as well as bootlogs.
 * Connect a NULL modem + Serial to USB adapter to DB9 serial port(orange)
