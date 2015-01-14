@@ -117,6 +117,7 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
     `Tegra124 (Jetson TK1) # fastboot`
 
 * From the host use:
+
     `$ fastboot flash <partition name> <path to .img file>`
 
     **Be aware partitions are named differently on Nvidia devices:**
