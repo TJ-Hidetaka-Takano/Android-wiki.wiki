@@ -47,7 +47,7 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
 * The Android OS uses no Nvidia HW acceleration (currently). This initial version was made for development purposes only.
 
 ## **Instructions for using the NVflash package**
-* Download Latest NVFlash package _(link coming soon)_
+* [Download Latest NVFlash package](http://releases-ara-mdk.linaro.org/jetson-5.0.0-open)
 * Extract *.tar.gz files to a directory on the host
 * cd \<location of extracted files\>
 * Connect Linux host to Micro USB (purple)
