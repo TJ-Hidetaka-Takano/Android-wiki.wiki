@@ -1,5 +1,3 @@
-**NOTE: This page is being populated with the appropriate links for sources and instructions to build and boot the Ara Android software on nVidia Jetson platform. It should be ready by end of the day today.**
-
 # **Setup**
 
 ## **Establish serial communications**
