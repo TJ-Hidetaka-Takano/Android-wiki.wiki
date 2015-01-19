@@ -129,5 +129,9 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
 
     Example: `$ fastboot flash LNX boot.img`
 
+## **More Information about Jetson TK1**
+* Hardware documentation portal: [http://developer.nvidia.com/embedded-computing](http://developer.nvidia.com/embedded-computing) (not Project Ara specific)
+* Public / community portal: [http://elinux.org/Jetson_TK1](http://elinux.org/Jetson_TK1)
+
 ## **Known Issues**
 * Android: None or stuttering HDMI Audio.  Use headphones for best results
