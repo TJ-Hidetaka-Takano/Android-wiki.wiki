@@ -53,7 +53,7 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
 * Power on Jetson while holding "Force Recovery" button and then pressing "Power" button
 * Use the NVFlash package
 
-    `$ sudo ./runme.sh
+    `$ sudo ./runme.sh`
 
     This process will take 1-2 minutes to complete and then an automated reboot will occur. At this point the device should reboot into Android OS.
 
@@ -63,14 +63,14 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
 
 * [Download the NVIDIA vendor fastboot image for hardware support](http://releases-ara-mdk.linaro.org/jetson-5.0.0-open) (filename: nvidia-jetson-vendor-*.tgz)
 * Extract the .sh script to a directory on the host
-* cd <location of the extracted shell script>
+* cd \<location of the extracted shell script\>
 * Run the shell script and use space to view the licensing agreement.
 * If you accept the agreement, enter “I ACCEPT” to complete the vendor.img extraction.
 * There should now be a vendor.img file in the same directory.
 * Follow the instructions under “Flashing new partitions to the device using fastboot” to place Jetson in fastboot mode.
 * Use fastboot to flash the vendor.img to the device using the following command on the host
 
-    $ fastboot flash VNR vendor.img
+    `$ fastboot flash VNR vendor.img`
 
     **NOTE: A vendor.img file is generated as a part of the Ara Android build.  If flashed, your device will revert to software rendering for graphics.  If this was not desired, then repeat these steps.**
 
