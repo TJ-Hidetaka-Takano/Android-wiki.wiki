@@ -62,7 +62,7 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
 (enables hardware support in Android for graphics and codecs)
 
 * [Download the NVIDIA vendor fastboot image for hardware support](http://releases-ara-mdk.linaro.org/jetson-5.0.0-open) (filename: nvidia-jetson-vendor-*.tgz)
-* Extract the .sh script to a directory on the host
+* Extract the .tgz file to a directory on the host
 * cd \<location of the extracted shell script\>
 * Run the shell script and use space to view the licensing agreement.
 * If you accept the agreement, enter “I ACCEPT” to complete the vendor.img extraction.
