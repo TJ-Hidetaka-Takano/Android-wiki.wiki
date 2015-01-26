@@ -55,7 +55,11 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
 
     `$ sudo ./runme.sh`
 
-    This process will take 1-2 minutes to complete and then an automated reboot will occur. At this point the device should reboot into Android OS.
+    This process will take 1-2 minutes to complete and then an automated reboot will occur.  You should see the following message on the host:
+
+    `The target ardbeg has been flashed successfully`
+
+    After the reboot, the device should boot into Android OS.  **During reboot you may see warnings about "Unable to mount Ara on Jetson". These can safely be ignored.**
 
 ## **Instructions for flashing NVIDIA vendor fastboot image [OPTIONAL]**
 
