@@ -67,7 +67,7 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
 * Run the shell script and use space to view the licensing agreement.
 * If you accept the agreement, enter “I ACCEPT” to complete the vendor.img extraction.
 * There should now be a vendor.img file in the same directory.
-* Follow the instructions under “Flashing new partitions to the device using fastboot” to place Jetson in fastboot mode.
+* Follow the instructions under "[[Flashing new partitions to the device using fastboot|Build-and-Boot-Instructions-for-Jetson-reference-platform#flashing-new-partitions-to-the-device-using-fastboot]]" to place Jetson in fastboot mode.
 * Use fastboot to flash the vendor.img to the device using the following command on the host
 
     `$ fastboot flash VNR vendor.img`
