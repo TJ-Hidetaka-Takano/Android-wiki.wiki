@@ -2,7 +2,7 @@
 
 ## **Establish serial communications**
 Jetson has a DB9 serial port on one side of the dev board. This port is used for communication with the device in u-boot as well as bootlogs.
-* Connect a NULL modem + Serial to USB adapter to DB9 serial port(orange)
+* Connect a [NULL modem + Serial to USB adapter](http://releases-ara-mdk.linaro.org/static/wiki-images/USB-Serial-NullModem.jpg) to [DB9 serial port(orange)](http://releases-ara-mdk.linaro.org/static/wiki-images/Ports.jpg)
 * Open minicom on the host
 
     `$ sudo minicom -s --device /dev/ttyUSB0 --baudrate 115200`
@@ -48,9 +48,9 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
 * [Download Latest Ara Android NVflash package for Jetson](http://releases-ara-mdk.linaro.org/jetson-5.0.0-open) (filename: nvidia-jetson-ara-android-*.tgz)
 * Extract *.tar.gz files to a directory on the host
 * cd \<location of extracted files\>
-* Connect Linux host to Micro USB (purple)
-* Make sure 12 Volt power adapter is connected **(and NEVER use this power adapter on ANY other dev board!!)**
-* Power on Jetson while holding "Force Recovery" button and then pressing "Power" button
+* Connect Linux host to [Micro USB (purple)](http://releases-ara-mdk.linaro.org/static/wiki-images/Ports.jpg)
+* Make sure [12 Volt power adapter is connected](http://releases-ara-mdk.linaro.org/static/wiki-images/Power.jpg) **(and NEVER use this power adapter on ANY other dev board!!)**
+* Power on Jetson while holding ["Force Recovery" button and then pressing "Power" button](http://releases-ara-mdk.linaro.org/static/wiki-images/Power-and-Force-Recovery-Buttons.png)
 * Use the NVFlash package
 
     `$ sudo ./runme.sh`
@@ -107,9 +107,9 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
 
 ## **Flashing OTA packages**
 * Copy the otapackage .zip file to a vfat formatted SD card and insert that card into Jetson
-* Make sure you have a USB mouse connected to the primary USB port
-* Power on the device normally using the power button
-* Immediately *AFTER* pressing the power button, press the force_recovery button, this triggers recovery mode. **If your device seems unresponsive: you *may* have pressed force_recovery too early (this causes the device to go into download mode). Try using the "reset" button, and then press force_recovery again (in the first 1-2 second of boot).**
+* Make sure you have a USB mouse connected to the [primary USB port](http://releases-ara-mdk.linaro.org/static/wiki-images/Ports.jpg)
+* Power on the device normally using the [power button](http://releases-ara-mdk.linaro.org/static/wiki-images/Power-and-Force-Recovery-Buttons.png)
+* Immediately *AFTER* pressing the power button, press the [force_recovery button](http://releases-ara-mdk.linaro.org/static/wiki-images/Power-and-Force-Recovery-Buttons.png), this triggers recovery mode. **If your device seems unresponsive: you *may* have pressed force_recovery too early (this causes the device to go into download mode). Try using the "reset" button, and then press force_recovery again (in the first 1-2 second of boot).**
 * Once in recovery, use your mouse to navigate and select "Install" button
 * Find the gray area for "Storage:" and make sure it says "Micro SDcard", if not click on it and select "Micro SDcard"
 * Find the otapackage .zip file you copied to your SD card and click on it.
