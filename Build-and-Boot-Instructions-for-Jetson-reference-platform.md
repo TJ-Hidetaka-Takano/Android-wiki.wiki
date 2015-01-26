@@ -10,9 +10,9 @@ Jetson has a DB9 serial port on one side of the dev board. This port is used for
 * Select "Exit"
 
 ## **Bootlogs**
-    U-Boot SPL 2014.10-00608-g43dbf1e-dirty (Nov 17 2014 - 14:43:55)
+    U-Boot SPL 2014.10-g7f47e9c (Jan 26 2015 - 12:00:09)
     
-    U-Boot 2014.10-00608-g43dbf1e-dirty (Nov 17 2014 - 14:43:55)
+    U-Boot 2014.10-g7f47e9c (Jan 26 2015 - 12:00:09)
 
     TEGRA124
     Board: NVIDIA Jetson TK1
@@ -79,7 +79,7 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
     **NOTE: A vendor.img file is generated as a part of the Ara Android build.  If flashed, your device will revert to software rendering for graphics.  If this was not desired, then repeat these steps.**
 
 ## **Building the reference code**
-* Initialize the Android build environment as described [here](http://source.android.com/source/initializing.html)
+* Initialize the Android build environment on your host machine as described [here](http://source.android.com/source/initializing.html).  Project Ara Android uses the repo branch: projectara-spiral2-5.0.0 (included in commands below).
 * Make sure to set your git user name and email via the following commands:
 
     `$ git config --global user.email "you@example.com"`
