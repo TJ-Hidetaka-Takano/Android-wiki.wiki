@@ -34,16 +34,6 @@ Jetson has a DB9 serial port on one side of the dev board. This port is used for
 ## **Android_For_Jetson NVFlash Package**
 Before Android development can begin on the Jetson TK1, the internal MMC needs to be re-partitioned and a new bootloader flashed. This process is accomplished by using an NVFlash package.
 
-## **Contents of the Android_for_Jetson NVflash package**
-* New u-boot bootloader based on version 2014.10. Additions include:
-    * configure for loading an Android boot.img from either the LNX (boot) or SOS (recovery) partitions depending on boot mode.
-    * Android boot.img can contain a dtb binary in 3rd page aligned slot
-    * Fastboot is configured. To enter fastboot mode, use serial connection and interrupt the boot-up. Enter "fastboot" at the prompt.
-    * On the host, use "fastboot oem recovery" to enter Android recovery.
-* Android recovery included is "Team Win Recovery Project" (TWRP). This is a GUI recovery and a mouse (connected to the main USB port) can be used for navigation. For more information on Team Win Recovery Project see here: [http://teamw.in/project/twrp2](http://teamw.in/project/twrp2)
-* The kernel for this project is based on Google's kernel/tegra android-tegra-3.10 branch found here:[https://android.googlesource.com/kernel/tegra/+/android-tegra-3.10](https://android.googlesource.com/kernel/tegra/+/android-tegra-3.10)
-* The Android OS uses no Nvidia HW acceleration (currently). This initial version was made for development purposes only.
-
 ## **Instructions for using the NVflash package**
 * [Download Latest Ara Android NVflash package for Jetson](http://releases-ara-mdk.linaro.org/jetson-5.0.0-open) (filename: nvidia-jetson-ara-android-*.tgz)
 * Extract *.tar.gz files to a directory on the host
@@ -61,6 +51,16 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
 
     After the reboot, the device should boot into Android OS.  **During reboot you may see warnings about "Unable to mount Ara on Jetson". These can safely be ignored.**
 
+## **Contents of the Android_for_Jetson NVflash package**
+* New u-boot bootloader based on version 2014.10. Additions include:
+    * configure for loading an Android boot.img from either the boot or recovery partitions depending on boot mode.
+    * Android boot.img can contain a dtb binary in 3rd page aligned slot
+    * Fastboot is configured. To enter fastboot mode, use serial connection and interrupt the boot-up. Enter "fastboot" at the prompt.
+    * On the host, use "fastboot oem recovery" to enter Android recovery.
+* Android recovery included is "Team Win Recovery Project" (TWRP). This is a GUI recovery and a mouse (connected to the main USB port) can be used for navigation. For more information on Team Win Recovery Project see here: [http://teamw.in/project/twrp2](http://teamw.in/project/twrp2)
+* The kernel for this project is based on Google's kernel/tegra android-tegra-3.10 branch found here:[https://android.googlesource.com/kernel/tegra/+/android-tegra-3.10](https://android.googlesource.com/kernel/tegra/+/android-tegra-3.10)
+* The Android OS uses no Nvidia HW acceleration (currently). This initial version was made for development purposes only.
+
 ## **Instructions for flashing NVIDIA vendor fastboot image [OPTIONAL]**
 
 (enables hardware support in Android for graphics and codecs)
@@ -74,7 +74,7 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
 * Follow the instructions under "[[Flashing new partitions to the device using fastboot|Build-and-Boot-Instructions-for-Jetson-reference-platform#flashing-new-partitions-to-the-device-using-fastboot]]" to place Jetson in fastboot mode.
 * Use fastboot to flash the vendor.img to the device using the following command on the host
 
-    `$ fastboot flash VNR vendor.img`
+    `$ fastboot flash vendor vendor.img`
 
     **NOTE: A vendor.img file is generated as a part of the Ara Android build.  If flashed, your device will revert to software rendering for graphics.  If this was not desired, then repeat these steps.**
 
@@ -139,16 +139,7 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
 
     `$ fastboot flash <partition name> <path to .img file>`
 
-    **Be aware partitions are named differently on Nvidia devices:**
-    Partition names / Descriptions
-    * LNX: Boot partition
-    * SOS: Recovery partition
-    * APP: System partition
-    * UDA: Userdata partition
-    * CAC: Cache partition
-    * VNR: Vendor partition (normally only flashed during the initial setup)
-
-    Example: `$ fastboot flash LNX boot.img`
+    Example: `$ fastboot flash boot boot.img`
 
 ## **More Information about Jetson TK1**
 * Hardware documentation portal: [http://developer.nvidia.com/embedded-computing](http://developer.nvidia.com/embedded-computing) (not Project Ara specific)
