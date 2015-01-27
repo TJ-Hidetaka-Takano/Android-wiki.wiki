@@ -89,12 +89,12 @@ This process enables hardware supported graphics and codecs in the Android OS.  
 * Run the shell script and use space to view the licensing agreement.
 * If you accept the agreement, enter “I ACCEPT” to complete the vendor.img extraction.
 * There should now be a vendor.img file in the same directory.
-* Follow the instructions under "[[Flashing new partitions to the device using fastboot|Build-and-Boot-Instructions-for-Jetson-reference-platform#flashing-partitions-to-the-device-using-fastboot]]" to place Jetson in fastboot mode.
-* Use fastboot to flash the vendor.img to the device using the following command on the host
+* Follow the instructions under "[[How to place Jetson in fastboot mode|Build-and-Boot-Instructions-for-Jetson-reference-platform#how-to-place-jetson-in-fastboot-mode]]" to place Jetson in fastboot mode.
+* Use fastboot host binary to flash the vendor.img to the device using the following command
 
     `$ sudo fastboot flash vendor vendor.img`
 
-* After flashing, let's reboot
+* After flashing the vendor image, reboot the device
 
     `$ sudo fastboot reboot`
 
@@ -170,7 +170,7 @@ This section describes the basic work flow of building the kernel/ramdisk packag
 
     `$ make -j16 bootimage`
 
-* TODO: Place the device in fastboot mode by following the directions here
+* Place the device in fastboot mode by following these directions: "[[How to place Jetson in fastboot mode|Build-and-Boot-Instructions-for-Jetson-reference-platform#how-to-place-jetson-in-fastboot-mode]]"
 * Once the device is in fastboot mode (serial console will show "Found reboot-mode = bootloader!"), you can "test" boot your custom boot.img by using "fastboot boot" to load your boot.img directly into memory and start
 
     `$ sudo fastboot boot <location of boot.img>`
