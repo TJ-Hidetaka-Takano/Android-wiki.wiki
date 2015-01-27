@@ -145,6 +145,8 @@ This section describes the basic work flow of building the kernel/ramdisk packag
 * Make your changes to the kernel sources located in kernel/tegra or the greybus modules located in external/greybus
 * If this is a new compiling session, you will need to begin with the following 2 commands on your host:
 
+    `$ cd <location where you placed mydroid-ara>`
+
     `$ source build/envsetup.sh`
 
     `$ lunch jetson-eng`
