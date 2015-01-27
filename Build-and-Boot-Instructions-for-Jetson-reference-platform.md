@@ -126,7 +126,7 @@ This process enables hardware supported graphics and codecs in the Android OS.  
 
 This section describes the basic work flow of building the kernel/ramdisk package (boot.img) and then testing it on the Jetson device to see your changes.
 
-* Make sure you have followed the steps in "Building the reference code"
+* Make sure you have followed the steps in "[[Building the reference code|Build-and-Boot-Instructions-for-Jetson-reference-platform#building-the-reference-code]]"
 * Make your changes to the kernel sources located in kernel/tegra or the greybus modules located in external/greybus
 * If this is a new compiling session, you will need to begin with the following 2 commands on your host:
 
