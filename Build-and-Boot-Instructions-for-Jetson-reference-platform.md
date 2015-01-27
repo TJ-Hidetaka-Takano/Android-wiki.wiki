@@ -31,7 +31,7 @@ Jetson has a DB9 serial port on one side of the dev board. This port is used for
     No ethernet found.
     Hit any key to stop autoboot:
 
-## **Android_For_Jetson NVFlash Package**
+## **Android_for_Jetson NVFlash Package**
 Before Android development can begin on the Jetson TK1, the internal MMC needs to be re-partitioned and a new bootloader flashed. This process is accomplished by using an NVFlash package.
 
 ## **Instructions for using the NVflash package**
@@ -56,14 +56,14 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
     * configure for loading an Android boot.img from either the boot or recovery partitions depending on boot mode.
     * Android boot.img can contain a dtb binary in 3rd page aligned slot
     * Fastboot is configured. To enter fastboot mode, use serial connection and interrupt the boot-up. Enter "fastboot" at the prompt.
-    * On the host, use "fastboot oem recovery" to enter Android recovery.
+    * On the host, use "sudo fastboot oem recovery" to enter Android recovery.
 * Android recovery included is "Team Win Recovery Project" (TWRP). This is a GUI recovery and a mouse (connected to the main USB port) can be used for navigation. For more information on Team Win Recovery Project see here: [http://teamw.in/project/twrp2](http://teamw.in/project/twrp2)
 * The kernel for this project is based on Google's kernel/tegra android-tegra-3.10 branch found here:[https://android.googlesource.com/kernel/tegra/+/android-tegra-3.10](https://android.googlesource.com/kernel/tegra/+/android-tegra-3.10)
 * The Android OS uses no Nvidia HW acceleration (currently). This initial version was made for development purposes only.
 
 ## **Instructions for flashing NVIDIA vendor fastboot image [OPTIONAL]**
 
-(enables hardware support in Android for graphics and codecs)
+This process enables hardware supported graphics and codecs in the Android OS.  Once the vendor image is flashed, it will stay there until the NVflash package resets it or the vendor partition is erased via another means.  (You do not need to re-flash this partition after every build.)
 
 * [Download the NVIDIA vendor fastboot image for hardware support](http://releases-ara-mdk.linaro.org/jetson-5.0.0-open) (filename: nvidia-jetson-vendor-*.tgz)
 * Extract the .tgz file to a directory on the host
@@ -74,7 +74,7 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
 * Follow the instructions under "[[Flashing new partitions to the device using fastboot|Build-and-Boot-Instructions-for-Jetson-reference-platform#flashing-new-partitions-to-the-device-using-fastboot]]" to place Jetson in fastboot mode.
 * Use fastboot to flash the vendor.img to the device using the following command on the host
 
-    `$ fastboot flash vendor vendor.img`
+    `$ sudo fastboot flash vendor vendor.img`
 
     **NOTE: A vendor.img file is generated as a part of the Ara Android build.  If flashed, your device will revert to software rendering for graphics.  If this was not desired, then repeat these steps.**
 
@@ -109,7 +109,9 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
 
     At the end of this build, there will be a .zip file in the $OUT directory.   Use this file for the “Flashing OTA packages” section.
 
-## **Flashing OTA packages**
+    **NOTE: $OUT directory is set by using the "lunch" command.  When starting a new session, $OUT will be undefined until that step is run above.  Unless changed via environment settings, the $OUT location is out/target/product/jetson relative to where your Android directory is located.**
+
+## **Entering recovery / Flashing OTA packages [OPTIONAL]**
 * Copy the otapackage .zip file to a vfat formatted SD card and insert that card into Jetson
 * Make sure you have a USB mouse connected to the [primary USB port](http://releases-ara-mdk.linaro.org/static/wiki-images/Ports.jpg)
 * Power on the device normally using the [power button](http://releases-ara-mdk.linaro.org/static/wiki-images/Power-and-Force-Recovery-Buttons.png)
@@ -120,17 +122,44 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
 * Use the mouse to drag the blue arrow across the "Swipe to Confirm Flash" area to start the update
 * Once complete, choose "Reboot"
 
-## **Testing boot.img files without flashing**
-* Confirm serial connection by following "Establish Serial Communications" instructions above
-* Enter fastboot mode on the device by interrupting the autoboot delay
+## **How to build and test kernel changes**
 
-    `Tegra124 (Jetson TK1) # fastboot`
-* From the host use "fastboot boot" to load your boot.img directly into memory and start
+This section describes the basic work flow of building the kernel/ramdisk package (boot.img) and then testing it on the Jetson device to see your changes.
 
-    `$ fastboot boot <location of boot.img>`
+* Make sure you have followed the steps in "Building the reference code"
+* Make your changes to the kernel sources located in kernel/tegra or the greybus modules located in external/greybus
+* If this is a new compiling session, you will need to begin with the following 2 commands on your host:
 
-## **Flashing new partitions to the device using fastboot**
-* Confirm serial connection by following "Establish Serial Communications" instructions above
+    `$ source build/envsetup.sh`
+
+    `$ lunch jetson-eng`
+
+* To build only the Android boot image (kernel + initrd) enter the following command on your host:
+
+    `$ make -j16 bootimage`
+
+* Enter fastboot mode on the device by 1 of 2 ways depending on whether the device is currently booted and/or using USB connection to the micro USB port:
+    * [if not currently booted / using serial console] Interrupt the autoboot delay during boot and use the "fastboot" u-boot command.  For this you will need to confirm serial connection by following "[[Establish Serial Communications|Build-and-Boot-Instructions-for-Jetson-reference-platform#establish-serial-communications]]" instructions above.  And when presented with the u-boot prompt enter the following:
+
+        `Tegra124 (Jetson TK1) # fastboot`
+
+    * [if device is booted / using serial console] enter the following command on the serial console:
+
+        `shell@jetson:/ $ reboot bootloader`
+
+    * [if device is booted into Android OS / using USB (adb)] Make sure you have a USB cable connected from your host to the micro USB port on Jetson.  Also ensure that you have the Android SDK setup or at least have "android-tools-adb" package installed via: sudo apt-get install android-tools-adb] To use adb (Android Debug Bridge) to reboot into fastboot mode enter the following command on the host:
+
+        `$ sudo adb reboot bootloader`
+
+* Once the device is in fastboot mode (serial console will show "Found reboot-mode = bootloader!"), you can "test" boot your custom boot.img by using "fastboot boot" to load your boot.img directly into memory and start
+
+    `$ sudo fastboot boot <location of boot.img>`
+
+    **NOTE: If you are trying to test a newly created boot.img, it will be located in the $OUT directory. The $OUT directory is set by using the "lunch" command.  When starting a new session, $OUT will be undefined until that step is run above.  Unless changed via environment settings, the $OUT location is out/target/product/jetson relative to where your Android directory is located.**
+
+
+## **Flashing partitions to the device using fastboot**
+* Confirm serial connection by following "[[Establish Serial Communications|Build-and-Boot-Instructions-for-Jetson-reference-platform#establish-serial-communications]]" instructions above
 * Enter fastboot mode on the device by interrupting the autoboot delay
 
     `Tegra124 (Jetson TK1) # fastboot`
