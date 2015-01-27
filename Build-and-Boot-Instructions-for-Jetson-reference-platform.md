@@ -216,7 +216,7 @@ Jetson can be placed into "Fastboot" mode in several ways.  Each method is descr
 
 ## **Flashing partitions to the device using fastboot**
 * Confirm serial connection by following "[[Establish Serial Communications|Build-and-Boot-Instructions-for-Jetson-reference-platform#establish-serial-communications]]" instructions above
-* Enter fastboot mode by following the instructions in "How to place Jetson in fastboot mode"
+* Enter fastboot mode by following the instructions in ""[[How to place Jetson in fastboot mode|Build-and-Boot-Instructions-for-Jetson-reference-platform#how-to-place-jetson-in-fastboot-mode]]""
 * Use the fastboot host command to flash an image file to a partition on the device:
 
     `$ sudo fastboot flash <partition name> <path to .img file>`
