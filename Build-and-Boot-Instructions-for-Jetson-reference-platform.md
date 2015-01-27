@@ -72,7 +72,10 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
     * Android boot.img can contain a dtb binary in 3rd page aligned slot
     * Fastboot is configured. To enter fastboot mode, use serial connection and interrupt the boot-up. Enter "fastboot" at the prompt.
     * On the host, use "sudo fastboot oem recovery" to enter Android recovery.
-* Android recovery included is "Team Win Recovery Project" (TWRP). This is a GUI recovery and a mouse (connected to the main USB port) can be used for navigation. For more information on Team Win Recovery Project see here: [http://teamw.in/project/twrp2](http://teamw.in/project/twrp2)
+* Android recovery included is "Team Win Recovery Project" (TWRP).
+    * GUI recovery and with USB mouse support (connected to the main USB port)
+    * Can use openrecoveryscript commands via adb for headless devices.  More information: [http://www.teamw.in/OpenRecoveryScript](http://www.teamw.in/OpenRecoveryScript)
+    * For more information on Team Win Recovery Project see here: [http://teamw.in/project/twrp2](http://teamw.in/project/twrp2)
 * The kernel for this project is based on Google's kernel/tegra android-tegra-3.10 branch found here:[https://android.googlesource.com/kernel/tegra/+/android-tegra-3.10](https://android.googlesource.com/kernel/tegra/+/android-tegra-3.10)
 * The Android OS uses no Nvidia HW acceleration (currently). This initial version was made for development purposes only.
 
