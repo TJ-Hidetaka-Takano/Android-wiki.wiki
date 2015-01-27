@@ -15,6 +15,7 @@ Jetson has a DB9 serial port on one side of the dev board. This port is used for
 * Open minicom on the host
 
     `$ sudo minicom -s --device /dev/ttyUSB0 --baudrate 115200`
+
 * Confirm hardware settings: 115200 8N1
 * Select "Exit"
 
@@ -85,10 +86,14 @@ This process enables hardware supported graphics and codecs in the Android OS.  
 * Run the shell script and use space to view the licensing agreement.
 * If you accept the agreement, enter “I ACCEPT” to complete the vendor.img extraction.
 * There should now be a vendor.img file in the same directory.
-* Follow the instructions under "[[Flashing new partitions to the device using fastboot|Build-and-Boot-Instructions-for-Jetson-reference-platform#flashing-new-partitions-to-the-device-using-fastboot]]" to place Jetson in fastboot mode.
+* Follow the instructions under "[[Flashing new partitions to the device using fastboot|Build-and-Boot-Instructions-for-Jetson-reference-platform#flashing-partitions-to-the-device-using-fastboot]]" to place Jetson in fastboot mode.
 * Use fastboot to flash the vendor.img to the device using the following command on the host
 
     `$ sudo fastboot flash vendor vendor.img`
+
+* After flashing, let's reboot
+
+    `$ sudo fastboot reboot`
 
     **NOTE: A vendor.img file is generated as a part of the Ara Android build.  If flashed, your device will revert to software rendering for graphics.  If this was not desired, then repeat these steps.**
 
