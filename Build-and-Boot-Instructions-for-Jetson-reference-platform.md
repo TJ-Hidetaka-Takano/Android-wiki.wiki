@@ -51,7 +51,7 @@ Before Android development can begin on the Jetson TK1, the internal MMC needs t
 * Connect Linux host to [Micro USB (purple)](http://releases-ara-mdk.linaro.org/static/wiki-images/Ports.jpg)
 * Make sure [12 Volt power adapter is connected](http://releases-ara-mdk.linaro.org/static/wiki-images/Power.jpg) **(and NEVER use this power adapter on ANY other dev board!!)**
 * If Jetson is running, as evidenced by the cooling fan spinning, press and hold the "Power" button until the board turns off.
-* Power on Jetson while holding ["Force Recovery" button and then pressing "Power" button](http://releases-ara-mdk.linaro.org/static/wiki-images/Power-and-Force-Recovery-Buttons.png)
+* Power on Jetson by holding ["Force Recovery" button and then pressing "Power" button](http://releases-ara-mdk.linaro.org/static/wiki-images/Power-and-Force-Recovery-Buttons.png)
 * After the cooling fan starts spinning, you may release both buttons.
 
    **NOTE: When the device is placed in Force_Recovery mode, the serial console will be silent and nonresponsive.**
