@@ -4,7 +4,9 @@
 * Ensure that minicom, fastboot and adb are installed on your host system:
 
     `$ sudo apt-get install minicom`
+
     `$ sudo apt-get install android-tools-fastboot`
+
     `$ sudo apt-get install android-tools-adb`
 
 ## **Establish serial communications**
