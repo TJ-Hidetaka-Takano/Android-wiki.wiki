@@ -167,19 +167,7 @@ This section describes the basic work flow of building the kernel/ramdisk packag
 
     `$ make -j16 bootimage`
 
-* Enter fastboot mode on the device by 1 of 2 ways depending on whether the device is currently booted and/or using USB connection to the micro USB port:
-    * [if not currently booted / using serial console] Interrupt the autoboot delay during boot and use the "fastboot" u-boot command.  For this you will need to confirm serial connection by following "[[Establish Serial Communications|Build-and-Boot-Instructions-for-Jetson-reference-platform#establish-serial-communications]]" instructions above.  And when presented with the u-boot prompt enter the following:
-
-        `Tegra124 (Jetson TK1) # fastboot`
-
-    * [if device is booted / using serial console] enter the following command on the serial console:
-
-        `shell@jetson:/ $ reboot bootloader`
-
-    * [if device is booted into Android OS / using USB (adb)] Make sure you have a USB cable connected from your host to the micro USB port on Jetson.  Also ensure that you have the Android SDK setup or at least have "android-tools-adb" package installed via: sudo apt-get install android-tools-adb] To use adb (Android Debug Bridge) to reboot into fastboot mode enter the following command on the host:
-
-        `$ sudo adb reboot bootloader`
-
+* TODO: Place the device in fastboot mode by following the directions here
 * Once the device is in fastboot mode (serial console will show "Found reboot-mode = bootloader!"), you can "test" boot your custom boot.img by using "fastboot boot" to load your boot.img directly into memory and start
 
     `$ sudo fastboot boot <location of boot.img>`
@@ -187,17 +175,54 @@ This section describes the basic work flow of building the kernel/ramdisk packag
     **NOTE: If you are trying to test a newly created boot.img, it will be located in the $OUT directory. The $OUT directory is set by using the "lunch" command.  When starting a new session, $OUT will be undefined until that step is run above.  Unless changed via environment settings, the $OUT location is out/target/product/jetson relative to where your Android directory is located.**
 
 
+## **How to place Jetson in fastboot mode**
+Jetson can be placed into "Fastboot" mode in several ways.  Each method is described below depending on the device's power state and ability to use a serial console.
+
+**NOTE: Fastboot protocol will require a USB connection from your host to the micro USB port on Jetson.**
+
+* [from power off state / using serial console]:
+    * Confirm serial connection by following "[[Establish Serial Communications|Build-and-Boot-Instructions-for-Jetson-reference-platform#establish-serial-communications]]" instructions above.
+    * Power on the device normally
+    * Interrupt the autoboot delay during boot by pressing enter in minicom
+
+        `Hit any key to stop autoboot:  3`
+
+    * Once interrupted you should see a prompt
+
+        `Tegra124 (Jetson TK1) #`
+
+    * Use the "fastboot" u-boot command to place the device into fastboot mode.
+
+        `Tegra124 (Jetson TK1) # fastboot`
+
+* [from powered on state / using serial console]:
+    * Confirm serial connection by following "[[Establish Serial Communications|Build-and-Boot-Instructions-for-Jetson-reference-platform#establish-serial-communications]]" instructions above.
+    * In the minicom window, press enter a few times to see the console prompt
+
+        `shell@jetson:/ $`
+
+    * Enter the following command on the serial console to reboot into fastboot mode
+
+        `shell@jetson:/ $ reboot bootloader`
+
+* [if device is booted into Android OS / using adb via USB connected to micro USB port on Jetson]
+    * Make sure you have a USB cable connected from your host to the micro USB port on Jetson.
+    * To reboot into fastboot mode, enter the following command on the host:
+
+        `$ sudo adb reboot bootloader`
+
 ## **Flashing partitions to the device using fastboot**
 * Confirm serial connection by following "[[Establish Serial Communications|Build-and-Boot-Instructions-for-Jetson-reference-platform#establish-serial-communications]]" instructions above
-* Enter fastboot mode on the device by interrupting the autoboot delay
+* Enter fastboot mode by following the instructions in "How to place Jetson in fastboot mode"
+* Use the fastboot host command to flash an image file to a partition on the device:
 
-    `Tegra124 (Jetson TK1) # fastboot`
-
-* From the host use:
-
-    `$ fastboot flash <partition name> <path to .img file>`
+    `$ sudo fastboot flash <partition name> <path to .img file>`
 
     Example: `$ fastboot flash boot boot.img`
+
+* After flashing the partitions, make sure to reboot the device using fastboot:
+
+    `$ sudo fastboot reboot`
 
 ## **More Information about Jetson TK1**
 * Hardware documentation portal: [http://developer.nvidia.com/embedded-computing](http://developer.nvidia.com/embedded-computing) (not Project Ara specific)
