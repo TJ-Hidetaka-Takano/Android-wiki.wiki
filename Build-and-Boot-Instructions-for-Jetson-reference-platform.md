@@ -1,5 +1,12 @@
 # **Setup**
 
+## **Required packages**
+* Ensure that minicom, fastboot and adb are installed on your host system:
+
+    `$ sudo apt-get install minicom`
+    `$ sudo apt-get install android-tools-fastboot`
+    `$ sudo apt-get install android-tools-adb`
+
 ## **Establish serial communications**
 Jetson has a DB9 serial port on one side of the dev board. This port is used for communication with the device in u-boot as well as bootlogs.
 * Connect a [NULL modem + Serial to USB adapter](http://releases-ara-mdk.linaro.org/static/wiki-images/USB-Serial-NullModem.jpg) to [DB9 serial port(orange)](http://releases-ara-mdk.linaro.org/static/wiki-images/Ports.jpg)
@@ -80,18 +87,11 @@ This process enables hardware supported graphics and codecs in the Android OS.  
 
 ## **Setting up your Android build environment**
 * Initialize the Android build environment on your host machine as described [here](http://source.android.com/source/initializing.html).  Project Ara Android uses the repo branch: projectara-spiral2-5.0.0 (included in commands below).
-* Ensure that minicom, fastboot and adb are installed on your host system:
-
-    `$ sudo apt-get install minicom android-tools-fastboot android-tools-adb`
-
 * Make sure to set your git user name and email via the following commands:
 
     `$ git config --global user.email "you@example.com"`
 
     `$ git config --global user.name "Your Name"`
-
-## **Downloading the reference code**
-* The following setup should be performed on your host machine:
 
     `$ mkdir mydroid-ara`
 
@@ -138,9 +138,9 @@ This process enables hardware supported graphics and codecs in the Android OS.  
 This section describes the basic work flow of building the kernel/ramdisk package (boot.img) and then testing it on the Jetson device to see your changes.
 
 * Make sure you have followed the steps in these sections:
+    * [[Required packages|Build-and-Boot-Instructions-for-Jetson-reference-platform#required-packages]]
     * [[Instructions for using the NVflash package|Build-and-Boot-Instructions-for-Jetson-reference-platform#instructions-for-using-the-nvflash-package]]
     * [[Setting up your Android build environment|Build-and-Boot-Instructions-for-Jetson-reference-platform#setting-up-your-android-build-environment]]
-    * [[Downloading the reference code|Build-and-Boot-Instructions-for-Jetson-reference-platform#downloading-the-reference-code]]
     * [[Building the reference code|Build-and-Boot-Instructions-for-Jetson-reference-platform#building-the-reference-code]]
 * Make your changes to the kernel sources located in kernel/tegra or the greybus modules located in external/greybus
 * If this is a new compiling session, you will need to begin with the following 2 commands on your host:
