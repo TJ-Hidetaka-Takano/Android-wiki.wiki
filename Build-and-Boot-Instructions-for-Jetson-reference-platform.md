@@ -101,7 +101,12 @@ This process enables hardware supported graphics and codecs in the Android OS.  
     **NOTE: A vendor.img file is generated as a part of the Ara Android build.  If flashed, your device will revert to software rendering for graphics.  If this was not desired, then repeat these steps.**
 
 ## **Setting up your Android build environment**
-* Initialize the Android build environment on your host machine as described [here](http://source.android.com/source/initializing.html).  Project Ara Android uses the repo branch: projectara-spiral2-5.0.0 (included in commands below).
+* Start off with:
+
+    `sudo apt-get install dpkg-dev`
+* Next, initialize the Android build environment on your host machine as described [here](http://source.android.com/source/initializing.html).  Project Ara Android uses the repo branch: projectara-spiral2-5.0.0 (included in commands below).
+
+    **NOTE: You will need to perform the sections for both 12.04 AND 14.04 if you're on Ubuntu 14.04 or higher.**
 * Make sure to set your git user name and email via the following commands:
 
     `$ git config --global user.email "you@example.com"`
